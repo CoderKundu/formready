@@ -263,3 +263,34 @@ h3 {
   width: 100%;
   accent-color: var(--accent);
 }
+
+/* Crash message */
+
+.crash {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--error-text);
+  border-radius: 12px;
+  background: var(--error-bg);
+}
+
+.crash-title {
+  font-weight: 700;
+  color: var(--error-text);
+}
+
+.crash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.crash-note {
+  font-size: 0.85rem;
+}
+
+.footer a {
+  color: var(--accent);
+}

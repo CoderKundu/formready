@@ -17,6 +17,7 @@ import {
 } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { useEffect, useId, useRef, useState, type ChangeEvent } from 'react'
+import { checkChosenFiles } from '../flow/limits'
 import { closePdf, openPdf, renderPage, type PDFDocumentProxy } from '../pdf/pdfjs'
 import { getProcessor } from '../workers/client'
 import CompressPanel from './CompressPanel'
@@ -76,6 +77,12 @@ export default function PdfMerger() {
     const chosen = Array.from(event.target.files ?? [])
     event.target.value = ''
     if (chosen.length === 0) return
+    // The limit covers everything in the list, not just this batch.
+    const tooBig = checkChosenFiles([...files.map((file) => file.blob), ...chosen], 'pdf')
+    if (tooBig) {
+      setErrors([tooBig])
+      return
+    }
 
     setBusy('adding')
     setErrors([])

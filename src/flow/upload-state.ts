@@ -13,6 +13,8 @@ export interface UploadState {
   // blob: address of the photo as chosen, for the before/after view.
   originalUrl?: string
   error?: string
+  // A link to report the error, for failures that are a bug or a crash.
+  errorReportUrl?: string
 }
 
 export const initialUploadState = (upload: Upload): UploadState => ({

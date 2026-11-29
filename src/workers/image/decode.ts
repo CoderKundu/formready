@@ -1,5 +1,6 @@
 import { readJpegOrientation, withJpegOrientation, type Orientation } from './exif'
 import { fitWithin, orientationTransform, orientedSize, type Size } from './geometry'
+import { readJpegSize } from './jpeg-size'
 
 // Decodes photos into upright bitmaps inside the worker, using
 // createImageBitmap and OffscreenCanvas.
@@ -8,6 +9,11 @@ import { fitWithin, orientationTransform, orientedSize, type Size } from './geom
 // across; portal photos are a few hundred pixels, so working at full size
 // only wastes memory, which low-end phones do not have.
 export const MAX_WORKING_SIDE = 3000
+
+// Largest image opened at all. Decoding needs 4 bytes per pixel before it
+// can be shrunk, so a 200-megapixel panorama would need 800 MB. Phone
+// cameras top out around 50 megapixels at full resolution.
+export const MAX_PIXELS = 64_000_000
 
 export interface DecodedImage {
   bitmap: ImageBitmap
@@ -49,6 +55,13 @@ export async function decodeImage(blob: Blob): Promise<DecodedImage> {
     throw new Error(`HEIC photos are not supported yet. ${SUPPORTED_HINT}`)
   }
   const orientation = readJpegOrientation(head)
+  const stated = imageSizeFromHeader(head)
+  if (stated && stated.width * stated.height > MAX_PIXELS) {
+    const megapixels = Math.round((stated.width * stated.height) / 1e6)
+    throw new Error(
+      `This image is ${megapixels} megapixels (${stated.width} × ${stated.height}), more than the ${MAX_PIXELS / 1e6} FormReady can open. Use a normal photo from your camera, or a screenshot of this one.`,
+    )
+  }
 
   let bitmap: ImageBitmap
   try {
@@ -89,4 +102,14 @@ function isHeic(head: Uint8Array): boolean {
   if (head.length < 12) return false
   const box = String.fromCharCode(...head.subarray(4, 12))
   return /^ftyp(heic|heix|hevc|hevx|heim|heis|mif1|msf1)$/.test(box)
+}
+
+// Pixel size from a JPEG or PNG header, read without decoding the image.
+export function imageSizeFromHeader(head: Uint8Array): Size | undefined {
+  const png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+  if (head.length >= 24 && png.every((byte, i) => head[i] === byte)) {
+    const view = new DataView(head.buffer, head.byteOffset, head.byteLength)
+    return { width: view.getUint32(16), height: view.getUint32(20) }
+  }
+  return readJpegSize(head)
 }

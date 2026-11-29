@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { imageSizeFromHeader } from './decode'
 import { readJpegOrientation, withJpegOrientation, type Orientation } from './exif'
 import {
   clampRect,
@@ -148,5 +149,19 @@ describe('fitWithin, downscaleSteps and clampRect', () => {
       width: 300,
       height: 250,
     })
+  })
+})
+
+describe('imageSizeFromHeader', () => {
+  it('reads a PNG header without decoding', () => {
+    const png = new Uint8Array(24)
+    png.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52])
+    new DataView(png.buffer).setUint32(16, 20_000)
+    new DataView(png.buffer).setUint32(20, 10_000)
+    expect(imageSizeFromHeader(png)).toEqual({ width: 20_000, height: 10_000 })
+  })
+
+  it('returns undefined for bytes it does not recognise', () => {
+    expect(imageSizeFromHeader(new Uint8Array([1, 2, 3]))).toBeUndefined()
   })
 })

@@ -1,6 +1,9 @@
 import { useId, useState, type ChangeEvent } from 'react'
 import type { Upload } from '../presets'
 import { outputSizeFor } from '../presets/output-size'
+import { problemReportUrl } from '../report'
+import { WorkerStoppedError } from '../workers/client'
+import { checkChosenFiles } from './limits'
 import { prepareImage, preparePdf, type ImageSettings } from './prepare'
 import type { UploadState } from './upload-state'
 import { sizeRuleNote, type Check } from './validate'
@@ -58,22 +61,41 @@ export default function UploadCard({ upload, state, onChange }: UploadCardProps)
 
   async function run(files: File[], settings: ImageSettings) {
     if (files.length === 0) return
+    const tooBig = checkChosenFiles(files, isPdf ? 'pdf' : 'image')
+    if (tooBig) {
+      onChange((current) => ({ ...current, error: tooBig, errorReportUrl: undefined }))
+      return
+    }
     // The address of the file being replaced, freed once the new one is shown.
     const previousUrl = state.fileUrl
     const previousOriginal = state.originalUrl
     const originalUrl = isPdf ? undefined : URL.createObjectURL(files[0])
-    onChange((current) => ({ ...current, files, settings, originalUrl, busy: true, error: undefined }))
+    onChange((current) => ({
+      ...current,
+      files,
+      settings,
+      originalUrl,
+      busy: true,
+      error: undefined,
+      errorReportUrl: undefined,
+    }))
     try {
       const prepared = isPdf ? await preparePdf(upload, files) : await prepareImage(upload, files[0], settings)
       const fileUrl = URL.createObjectURL(prepared.blob)
       onChange((current) => ({ ...current, busy: false, prepared, fileUrl }))
     } catch (error) {
+      const message = error instanceof Error ? error.message : 'This file could not be prepared.'
+      // A crash or a hang is worth reporting; a file we cannot read is not.
+      const crashed = error instanceof WorkerStoppedError && error.reason !== 'stopped'
       onChange((current) => ({
         ...current,
         busy: false,
         prepared: undefined,
         fileUrl: undefined,
-        error: error instanceof Error ? error.message : 'This file could not be prepared.',
+        error: message,
+        errorReportUrl: crashed
+          ? problemReportUrl({ summary: message, where: upload.label, technical: `Reason: ${error.reason}` })
+          : undefined,
       }))
     }
     if (previousUrl) URL.revokeObjectURL(previousUrl)
@@ -160,6 +182,14 @@ export default function UploadCard({ upload, state, onChange }: UploadCardProps)
       {state.error && (
         <p className="upload-error" role="alert">
           {state.error}
+          {state.errorReportUrl && (
+            <>
+              {' '}
+              <a href={state.errorReportUrl} target="_blank" rel="noreferrer">
+                Report this problem
+              </a>
+            </>
+          )}
         </p>
       )}
 
