@@ -1,0 +1,33 @@
+name: Bug report
+description: Something in FormReady does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach a real photo, signature, ID or certificate**, yours or anyone else's.
+        Issues are public. Describe the problem in words, or use a test image.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Copy any message FormReady showed.
+    validations:
+      required: true
+  - type: input
+    id: exam
+    attributes:
+      label: Exam and upload
+      placeholder: "UPSC, signature"
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: "Redmi Note 12, Chrome 140"
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: About the file you used
+      description: Kind of file and roughly how big, for example "phone photo, 4 MB, taken indoors". No personal files, please.

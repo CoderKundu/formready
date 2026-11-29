@@ -7,7 +7,13 @@ that pass the upload rules of exam portals (SSC, UPSC, NTA, IBPS and UPSSSC are
 planned for version 1). Nothing is uploaded; everything runs on the user's
 device.
 
-**Status:** early setup. The app shell is in place; the tools are not built yet.
+**Status:** in development, live at <https://formready.prasoonk2810.workers.dev>.
+Pick an exam, prepare the photo, signature and documents it asks for, check
+each file against the exam's rules, and download them all. It works offline
+once loaded.
+
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md). Reporting a changed
+exam rule is the most useful thing you can do.
 
 ## Develop
 
@@ -23,7 +29,7 @@ Other commands:
 | Command | What it does |
 | --- | --- |
 | `npm run build` | Type-checks and builds the site into `dist/` |
-| `npm run preview` | Serves the built site locally |
+| `npm run preview` | Serves the built site locally, with offline mode on |
 | `npm run lint` | Lints the code with Oxlint |
 | `npm test` | Runs the tests with Vitest, including a check of every exam preset |
 

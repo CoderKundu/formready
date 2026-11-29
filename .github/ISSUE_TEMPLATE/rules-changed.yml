@@ -1,0 +1,40 @@
+name: Exam rules changed
+description: An exam's upload rules are now different from what FormReady uses.
+title: "Rules changed: "
+labels: ["rules"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Rules change every cycle, so this matters a lot.
+        Please link the **official** notice or portal page only, not a coaching site or another tool.
+  - type: dropdown
+    id: exam
+    attributes:
+      label: Exam
+      options:
+        - SSC
+        - UPSC
+        - NTA NEET (UG)
+        - NTA JEE (Main)
+        - IBPS
+        - UPSSSC
+        - An exam FormReady does not have yet
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Link to the official notice
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What changed
+      description: Which upload, what FormReady uses now, and what the notice says. Include the page or paragraph if you can.
+      placeholder: |
+        Signature: FormReady uses 10–20 KB. The new notice (page 34, para 9.6) says 10–50 KB.
+    validations:
+      required: true
