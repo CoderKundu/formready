@@ -174,7 +174,7 @@ export default function UploadCard({ upload, state, onChange }: UploadCardProps)
       <p className="upload-status" role="status">
         {state.busy &&
           (upload.kind === 'photo'
-            ? 'Preparing your photo… The first time also downloads face detection (about 3 MB).'
+            ? 'Preparing your photo… The first time also downloads face detection (about 5 MB).'
             : isPdf
               ? 'Preparing the PDF… Compressing can download the compressor (about 11 MB) the first time.'
               : 'Preparing…')}
