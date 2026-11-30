@@ -1,7 +1,8 @@
 import { useId, useState, type ChangeEvent } from 'react'
 import type { Upload } from '../presets'
 import { outputSizeFor } from '../presets/output-size'
-import { problemReportUrl } from '../report'
+import { problemDetails } from '../report'
+import ReportProblem from '../ReportProblem'
 import { WorkerStoppedError } from '../workers/client'
 import { checkChosenFiles } from './limits'
 import { prepareImage, preparePdf, type ImageSettings } from './prepare'
@@ -63,7 +64,7 @@ export default function UploadCard({ upload, state, onChange }: UploadCardProps)
     if (files.length === 0) return
     const tooBig = checkChosenFiles(files, isPdf ? 'pdf' : 'image')
     if (tooBig) {
-      onChange((current) => ({ ...current, error: tooBig, errorReportUrl: undefined }))
+      onChange((current) => ({ ...current, error: tooBig, errorReport: undefined }))
       return
     }
     // The address of the file being replaced, freed once the new one is shown.
@@ -77,7 +78,7 @@ export default function UploadCard({ upload, state, onChange }: UploadCardProps)
       originalUrl,
       busy: true,
       error: undefined,
-      errorReportUrl: undefined,
+      errorReport: undefined,
     }))
     try {
       const prepared = isPdf ? await preparePdf(upload, files) : await prepareImage(upload, files[0], settings)
@@ -93,8 +94,8 @@ export default function UploadCard({ upload, state, onChange }: UploadCardProps)
         prepared: undefined,
         fileUrl: undefined,
         error: message,
-        errorReportUrl: crashed
-          ? problemReportUrl({ summary: message, where: upload.label, technical: `Reason: ${error.reason}` })
+        errorReport: crashed
+          ? problemDetails({ summary: message, where: upload.label, technical: `Reason: ${error.reason}` })
           : undefined,
       }))
     }
@@ -182,16 +183,9 @@ export default function UploadCard({ upload, state, onChange }: UploadCardProps)
       {state.error && (
         <p className="upload-error" role="alert">
           {state.error}
-          {state.errorReportUrl && (
-            <>
-              {' '}
-              <a href={state.errorReportUrl} target="_blank" rel="noreferrer">
-                Report this problem
-              </a>
-            </>
-          )}
         </p>
       )}
+      {state.errorReport && <ReportProblem details={state.errorReport} />}
 
       {state.prepared && !state.busy && (
         <div className="upload-result">

@@ -10,6 +10,8 @@ export interface BuiltFile {
   // Path inside dist/, with forward slashes, e.g. "assets/index-abc.js".
   path: string
   bytes: number
+  // Hash of the content: an edit can leave the size and name unchanged.
+  hash: string
 }
 
 export type HeavyGroup = 'photo' | 'pdf'
@@ -22,7 +24,7 @@ export interface HeavyFile {
 }
 
 export interface OfflinePlan {
-  // Changes whenever any built file changes, since file names carry hashes.
+  // Changes whenever the content of any built file changes.
   version: string
   shell: string[]
   heavy: HeavyFile[]
@@ -53,7 +55,7 @@ export function planOfflineCache(files: BuiltFile[]): OfflinePlan {
     else shell.push(file.path === 'index.html' ? '/' : url)
   }
 
-  const fingerprint = kept.map((file) => `${file.path}:${file.bytes}`).join('\n')
+  const fingerprint = kept.map((file) => `${file.path}:${file.hash}`).join('\n')
   const version = createHash('sha256').update(fingerprint).digest('hex').slice(0, 12)
   return { version, shell, heavy }
 }

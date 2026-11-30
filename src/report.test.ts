@@ -1,19 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { problemReportUrl } from './report'
+import { problemDetails, REPORT_URL } from './report'
 
-describe('problemReportUrl', () => {
-  it('opens the bug form with the details filled in', () => {
-    const url = new URL(problemReportUrl({ summary: 'The tool stopped', where: 'Signature', technical: 'Reason: crashed' }))
-    expect(url.origin + url.pathname).toBe('https://github.com/CoderKundu/formready/issues/new')
-    expect(url.searchParams.get('template')).toBe('bug-report.yml')
-    expect(url.searchParams.get('title')).toBe('Problem: The tool stopped')
-    expect(url.searchParams.get('exam')).toBe('Signature')
-    expect(url.searchParams.get('what')).toContain('FormReady showed: The tool stopped')
-    expect(url.searchParams.get('what')).toContain('Reason: crashed')
-    expect(url.searchParams.get('what')).toMatch(/Version: \S+/)
+describe('problem reports', () => {
+  it('opens the bug form without carrying any details in the address', () => {
+    expect([...new URL(REPORT_URL).searchParams.keys()]).toEqual(['template'])
   })
 
-  it('keeps long technical details short enough for a URL', () => {
-    expect(problemReportUrl({ summary: 'x', technical: 'a'.repeat(50_000) }).length).toBeLessThan(8000)
+  it('lists the details to copy, with the version, and keeps them short', () => {
+    const text = problemDetails({ summary: 'It stopped', where: 'Signature', technical: 'a'.repeat(50_000) })
+    expect(text).toContain('FormReady showed: It stopped\nWhere: Signature')
+    expect(text).toMatch(/Version: \S+/)
+    expect(text.length).toBeLessThan(2000)
   })
 })

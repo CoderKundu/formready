@@ -8,7 +8,7 @@ const get = (path: string, name: string) => headersFor(rules, path).find(([key])
 describe('public/_headers', () => {
   it('sends a strict content security policy on every page', () => {
     const csp = get('/', 'Content-Security-Policy')!
-    // Nothing can be sent to another site, and no JavaScript eval.
+    // No background requests to another site, and no JavaScript eval.
     expect(csp).toContain("connect-src 'self';")
     expect(csp).toContain("script-src 'self' 'wasm-unsafe-eval';")
     expect(csp).not.toContain('unsafe-inline')

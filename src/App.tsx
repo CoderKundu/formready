@@ -3,7 +3,7 @@ import ErrorBoundary from './ErrorBoundary'
 import ExamFlow from './flow/ExamFlow'
 import OfflineNotices from './offline/OfflineNotices'
 import OfflinePanel from './offline/OfflinePanel'
-import { problemReportUrl } from './report'
+import { REPORT_URL } from './report'
 
 // Loaded on demand: PDF.js and the drag-and-drop code are large, and most
 // visitors will not open every tool.
@@ -44,7 +44,7 @@ function App() {
 
       <footer className="footer">
         Free software under the AGPL-3.0 licence.{' '}
-        <a href={problemReportUrl({ summary: 'Describe the problem here' })} target="_blank" rel="noreferrer">
+        <a href={REPORT_URL} target="_blank" rel="noreferrer">
           Report a problem
         </a>
       </footer>

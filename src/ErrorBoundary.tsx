@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react'
-import { problemReportUrl } from './report'
+import { problemDetails } from './report'
+import ReportProblem from './ReportProblem'
 
 // Catches a crash in one part of the page, so the rest keeps working and
 // the person sees what to do instead of a blank screen.
@@ -35,26 +36,17 @@ export default class ErrorBoundary extends Component<Props, State> {
       <div className="crash" role="alert">
         <p className="crash-title">Something went wrong in {this.props.area}.</p>
         <p>
-          Your files never left this device. Reload the page to start this part again; files you have
+          FormReady did not upload your files. Reload the page to start this part again; files you have
           prepared but not downloaded will be cleared.
         </p>
         <div className="crash-actions">
           <button type="button" className="button" onClick={() => window.location.reload()}>
             Reload the page
           </button>
-          <a
-            className="link-button"
-            href={problemReportUrl({ summary: error.message || 'Unknown error', where: this.props.area, technical })}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Report this problem
-          </a>
         </div>
-        <p className="crash-note">
-          The report opens on GitHub with the error filled in. Nothing is sent until you submit it there, so
-          check it first.
-        </p>
+        <ReportProblem
+          details={problemDetails({ summary: error.message || 'Unknown error', where: this.props.area, technical })}
+        />
       </div>
     )
   }

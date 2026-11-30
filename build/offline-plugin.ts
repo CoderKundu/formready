@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import type { Plugin } from 'vite'
@@ -11,7 +12,8 @@ function listFiles(root: string, dir = root): BuiltFile[] {
     const path = join(dir, name)
     const stats = statSync(path)
     if (stats.isDirectory()) return listFiles(root, path)
-    return [{ path: relative(root, path).split('\\').join('/'), bytes: stats.size }]
+    const hash = createHash('sha256').update(readFileSync(path)).digest('hex')
+    return [{ path: relative(root, path).split('\\').join('/'), bytes: stats.size, hash }]
   })
 }
 

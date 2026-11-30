@@ -1,5 +1,9 @@
 import { z } from 'zod'
 
+// Zod otherwise probes new Function() to build faster validators, which the
+// site's Content-Security-Policy blocks.
+z.config({ jitless: true })
+
 // One preset describes what one exam portal accepts. Presets are plain JSON
 // files in this folder, one per exam, checked against this schema.
 // Every figure must come from the official source named in `source`; see

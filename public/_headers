@@ -3,8 +3,10 @@
 # policy is tested locally before it ships.
 #
 # The Content-Security-Policy backs up FormReady's main promise in the
-# browser itself: connect-src 'self' means the page cannot send anything,
-# files included, to any other site. 'wasm-unsafe-eval' lets the photo and
+# browser itself: connect-src 'self' stops the page's own
+# requests (fetch, XHR, WebSocket, beacons) from reaching any other site. It
+# does not cover links or page navigation, so it is a second line of defence,
+# not a proof on its own. 'wasm-unsafe-eval' lets the photo and
 # PDF engines (WebAssembly) run; it does not allow JavaScript eval.
 /*
   Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
