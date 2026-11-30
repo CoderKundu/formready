@@ -53,6 +53,7 @@ Then open <http://localhost:5173>.
 | --- | --- |
 | `npm run dev` | Runs the app with live reload. Offline mode is off in development. |
 | `npm test` | Runs the tests, including a check of every exam preset |
+| `npm run privacy-proof` | After a build: records every network request while a real browser uses each tool ([docs/privacy.md](docs/privacy.md)) |
 | `npm run lint` | Lints the code with Oxlint |
 | `npm run build` | Type-checks and builds the site into `dist/`, including the offline service worker |
 | `npm run preview` | Serves the built site on <http://localhost:4173>, with offline mode on |

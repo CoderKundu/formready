@@ -16,6 +16,30 @@ export const visionFileset: WasmFileset = {
 }
 
 type ModuleFactory = (...args: unknown[]) => unknown
+
+// Routine start-up lines MediaPipe prints, some of them as console errors.
+// Anything else it prints still reaches the console.
+const ROUTINE_LOG =
+  /^INFO: Created TensorFlow Lite XNNPACK delegate|^Graph (successfully started running|finished closing successfully)|gl_context\.cc:\d+\] (GL version|OpenGL error checking is disabled|Successfully (created|destroyed) WebGL context)|inference_feedback_manager\.cc:\d+\] Feedback manager requires/
+
+export function isRoutineLog(line: string): boolean {
+  return ROUTINE_LOG.test(line)
+}
+
+// MediaPipe writes some of these through Emscripten's print hooks and some
+// straight to the console, so filter the worker's console itself, once.
+let filtered = false
+function filterConsole() {
+  if (filtered) return
+  filtered = true
+  for (const level of ['log', 'info', 'warn', 'error'] as const) {
+    const write = console[level].bind(console)
+    console[level] = (...args: unknown[]) => {
+      if (!(typeof args[0] === 'string' && isRoutineLog(args[0]))) write(...args)
+    }
+  }
+}
+
 const runtime = globalThis as typeof globalThis & { ModuleFactory?: ModuleFactory }
 
 // Loads the MediaPipe task classes, ready to create one task.
@@ -33,6 +57,7 @@ let creating: Promise<unknown> = Promise.resolve()
 
 export function createVisionTask<T>(create: (vision: Vision) => Promise<T>): Promise<T> {
   const task = creating.then(async () => {
+    filterConsole()
     const [vision, loader] = await Promise.all([
       import('@mediapipe/tasks-vision'),
       import(/* @vite-ignore */ wasmLoaderUrl) as Promise<{ default: ModuleFactory }>,

@@ -30,6 +30,7 @@ Other commands:
 | --- | --- |
 | `npm run build` | Type-checks and builds the site into `dist/` |
 | `npm run preview` | Serves the built site locally, with offline mode on |
+| `npm run privacy-proof` | Records every network request while a real browser uses each tool; see [docs/privacy.md](docs/privacy.md) |
 | `npm run lint` | Lints the code with Oxlint |
 | `npm test` | Runs the tests with Vitest, including a check of every exam preset |
 
