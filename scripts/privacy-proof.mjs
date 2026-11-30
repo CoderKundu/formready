@@ -77,6 +77,9 @@ const browser = spawn(
     `--user-data-dir=${profile}`,
     '--no-first-run',
     '--disable-extensions',
+    // Chrome stops public sites reaching this computer. Switch that off, or
+    // on a live site it, not the security policy, would block the leaks.
+    '--disable-features=LocalNetworkAccessChecks,BlockInsecurePrivateNetworkRequests,PrivateNetworkAccessSendPreflights',
     '--window-size=1000,1400',
     'about:blank',
   ],

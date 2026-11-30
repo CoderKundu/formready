@@ -27,7 +27,10 @@ Controls show the check can fail. A deliberate leak with the security policy
 off must be recorded. The same leak with the policy on must be blocked, from
 the page and from the worker.
 
-**Result on 30 November 2026, local build:** all checks passed, 271 requests.
+**Result on 30 November 2026:** all checks passed on the live site (version
+4242f2a, 270 requests) and on a local build. The count varies slightly between
+runs. The test browser has Chrome's local network protection switched off, so
+the leak controls test FormReady's security policy and not Chrome's.
 
 ## The second layer
 
