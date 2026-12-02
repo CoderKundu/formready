@@ -15,6 +15,15 @@ App: <https://formready.prasoonk2810.workers.dev>
   your data is limited.
 - You can stop at any point, and skip any step.
 
+### iPhone or Android
+
+- **iPhone:** use Safari. Photos taken in iPhone's own format (HEIC) are
+  turned into JPG by the iPhone when you choose them, so take them as normal.
+- **Android:** use Chrome.
+- **To install the app (optional):** on iPhone, tap Share, then "Add to Home
+  Screen". On Android, open Chrome's menu (three dots), then "Install app" or
+  "Add to Home screen".
+
 ## Steps
 
 Pick any exam that asks for a photo: IBPS, JEE, NEET, UPSC or UPSSSC.
@@ -27,7 +36,8 @@ Pick any exam that asks for a photo: IBPS, JEE, NEET, UPSC or UPSSSC.
 3. **Document.** If the exam has one, choose a PDF of at least 1 MB. Can you
    still read the smallest text?
 4. **Check the report** under each file. Was anything hard to understand?
-5. **Download all.** Open the ZIP on your phone. Did the files open?
+5. **Download all.** Open the ZIP on your phone. Did the files open? On
+   iPhone, it is in the Files app under Downloads; tap it once to unzip.
 6. **Offline.** Open "Use FormReady without internet" at the bottom and save
    everything (shown as 31 MB, about 16 MB of data; skip on mobile data). Then turn on airplane mode, reload
    the page and try a signature again.
@@ -37,7 +47,8 @@ Pick any exam that asks for a photo: IBPS, JEE, NEET, UPSC or UPSSSC.
 Copy this, fill it in, and send it to the person who invited you.
 
 ```text
-Phone model and browser:
+Phone model and browser (for example "iPhone 12, Safari"):
+Installed as an app? yes / no
 Exam:
 Photo: good / not good / did not work - what was wrong:
 Signature: good / not good / did not work - what was wrong:
