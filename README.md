@@ -37,12 +37,12 @@ tools you have saved. A separate tool merges and compresses PDFs for any exam.
 
 | Exam | Rules checked |
 | --- | --- |
-| IBPS PO/MT | 15 November 2026 |
-| JEE (Main) 2027 | 15 November 2026 |
-| NEET (UG) 2026 | 15 November 2026 |
-| SSC CGL 2026 (signature only; the photo is taken live) | 15 November 2026 |
-| UPSC | 15 November 2026 |
-| UPSSSC | 15 November 2026 |
+| IBPS PO/MT | 2 December 2026 |
+| JEE (Main) 2027 | 2 December 2026 |
+| NEET (UG) 2026 | 2 December 2026 |
+| SSC CGL 2026 (signature only; the photo is taken live) | 2 December 2026 |
+| UPSC | 2 December 2026 |
+| UPSSSC | 2 December 2026 |
 
 Rules change every cycle. Check the latest notice before you apply. Sources,
 and the places where notices contradict themselves, are in
@@ -68,8 +68,8 @@ FormReady is in development.
 - HEIC photos are not supported. Use JPG or PNG.
 - Prepared files are lost if you reload the page, so download them first.
 - A PDF below a portal's minimum size gets a warning, not a fix.
-- The SSC signature width and the UPSSSC size limits still need checking
-  against the live forms.
+- The SSC signature width, and the UPSSSC photo and signature dimensions,
+  still need checking against the live forms.
 
 ## How it is built
 

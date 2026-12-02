@@ -2,7 +2,8 @@
 
 Upload rules for the five exam portals planned for FormReady v1, taken from each
 body's own notice or portal page. Every figure below was read from the official
-document linked in that section on **15 November 2026**. Nothing here comes from
+document linked in that section on **15 November 2026**, and rechecked on
+**2 December 2026** (see [Recheck log](#recheck-log)). Nothing here comes from
 coaching sites or resizer tools, which disagree with each other and with the
 official text.
 
@@ -21,7 +22,7 @@ is no limit.
 | NTA NEET (UG) 2026 | JPG/JPEG, 10–200 KB, plus live capture | JPG/JPEG, 10–100 KB | PDF 50–300 KB | Not stated |
 | NTA JEE (Main) 2027 | JPG/JPEG, 10–200 KB, plus live capture | JPG/JPEG, 10–100 KB | PDF 50–300 KB | Not stated |
 | IBPS (CRP PO/MT-XVI) | 200 × 230 px, 20–50 KB, plus live capture | 140 × 60 px, 10–20 KB | PDF, A4, up to 500 KB | Not required (example only) |
-| UPSSSC | JPG/JPEG, 3.5 × 4.5 cm, 50–100 KB (see conflict) | JPG/JPEG, 3.5 × 1.5 cm, 20–50 KB (see conflict) | Not stated | Not stated |
+| UPSSSC (OTR, July 2026) | JPG/JPEG, 50–100 KB, within 6 months; 3.5 × 4.5 cm from older page | JPG/JPEG, 30–50 KB, name in Hindi below; 3.5 × 1.5 cm from older page | Not stated | Not stated |
 
 ## SSC
 
@@ -89,7 +90,7 @@ width, height or both.
   <https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf>
   (listed at <https://neet.nta.nic.in/document/information-bulletin-english/>)
 - **Cycle:** applications 08 February 2026 to 08 March 2026 per the bulletin (closed).
-  The NEET (UG) 2027 bulletin was not on the site when this was checked.
+  The NEET (UG) 2027 bulletin was not on the site on 15 November or 2 December 2026.
 
 | Item | Format | Size | Other rules |
 | --- | --- | --- | --- |
@@ -121,7 +122,9 @@ exam centre and counselling. It is not in the list of uploads.
   <https://cdnbbsr.s3waas.gov.in/s3f8e59f4b2fe7c5705bf878bbd494ccdf/uploads/2026/10/202610241890224107.pdf>
   (listed at <https://jeemain.nta.nic.in/document/information-bulletin/>)
 - **Cycle:** Session 1 (January 2027) applications 24 October 2026 to
-  22 November 2026. This one is open now.
+  22 November 2026 (closed). Correction window 27 to 29 November 2026 (closed),
+  per the public notice of 27.11.2026; the photograph could not be changed,
+  the signature could. Session 2 has not been announced.
 
 | Item | Format | Size | Other rules |
 | --- | --- | --- | --- |
@@ -162,35 +165,61 @@ The portal blocks progress until photo and signature meet the specification.
 
 ## UPSSSC
 
-- **Source:** "GuideLines for Scanning Photograph with Signature", an undated page
-  on the commission's site. It names no advertisement or year.
-  <https://upsssc.gov.in/GuidLineUploadPhoto.htm>
-- No current PET advertisement or newer upload instruction was linked from the
-  home page when this was checked. Treat these figures as the least certain of
-  the five.
+- **Sources:**
+  - Notice No. 45/17/Vigya.Anu.(11)/2026/O.T.R./2026, dated 14 July 2026, in
+    Hindi: One Time Registration (OTR) starts on 14-07-2026 and is required
+    for every future UPSSSC application. Points 8 and 9 give the upload sizes.
+    <https://upsssc.gov.in/ViewPdf.aspx?YLZ1tKAtaiY6scDDR94IWt29SFu57FbUHrV3uMfCnjw=>
+    (linked from the home page; the link is a token and may change)
+  - Notice No. 48/17/Vigya.Anu.(11)/2026/O.T.R./2026, dated 31 July 2026: how
+    to correct OTR details. No upload rules.
+  - "GuideLines for Scanning Photograph with Signature", an undated page that
+    names no advertisement or year. It is the only official source that gives
+    dimensions. <https://upsssc.gov.in/GuidLineUploadPhoto.htm>
+- The OTR form shows its upload fields only after OTP sign-up, so its own
+  validation was not seen.
 
 | Item | Format | Dimensions | Size | Other rules |
 | --- | --- | --- | --- | --- |
-| Photograph | .jpe, .jpeg, .jpg | 3.5 cm width, 4.5 cm height | 50KB to 100KB (see conflict) | Scan only the photo area, not the whole page. |
-| Signature | .jpe, .jpeg, .jpg | 3.5 cm width, 1.5 cm height | 20KB to 50KB (see conflict) | Full signature, not initials; not in capital letters; signed by the applicant. |
-| Pixel dimensions | | Not stated | | The page's sample uses 200 dpi, True Colour. |
+| Photograph | JPEG/JPG | 3.5 cm width, 4.5 cm height (older page) | 50 kb to 100 kb (OTR point 8) | Recent colour photo, taken within 6 months (OTR). Scan only the photo area (older page). |
+| Signature | JPEG/JPG | 3.5 cm width, 1.5 cm height (older page) | 30 kb to 50 kb (OTR point 9) | In Hindi or English. The candidate writes their name in Hindi, in their own handwriting, below the signature. English signatures in CAPITAL LETTERS are invalid (OTR). Sign in full, not initials (older page). |
+| Pixel dimensions | | Not stated | | The older page's sample uses 200 dpi, True Colour. |
 | Documents, file naming | | | Not stated | |
 
-**Conflict:** point 4 of the page says photo 50KB to 100KB and signature 20KB to
-50KB. Point 5 says to adjust the scanner "if the size of the file is more than
-20 KB", and the sample specification at the bottom says photo "< 50 KB" and
-signature "< 20 KB". The page contradicts itself, so the live form's own
-validation message is the only reliable check.
+**Conflicts:**
+
+- Signature size: the OTR notice says 30 to 50 kb. The older page says 20KB to
+  50KB in point 4, and under 20 KB in point 5 and its sample. FormReady uses
+  the OTR notice, which is dated and newer.
+- Photo size: the OTR notice and point 4 of the older page agree on 50 to
+  100 KB. The older page's sample says under 50 KB.
+- The OTR notice gives no dimensions, and the older page's 3.5 × 1.5 cm
+  signature box predates the rule to write your name in Hindi below it.
 
 ## Open questions before writing presets
 
 1. **SSC signature width:** 6.0 cm or 4.0 cm. Check what the live form accepts.
 2. **UPSC signature "350 - 500 pixels":** which side this applies to.
 3. **NEET thumb impressions and identity proof:** which of the two size bands the form enforces.
-4. **UPSSSC sizes:** which of the three sets of figures the form enforces, and
-   whether a current advertisement changes them.
+4. **UPSSSC dimensions:** whether the OTR form checks the 3.5 × 4.5 cm and
+   3.5 × 1.5 cm sizes from the older page, and whether the signature with the
+   name in Hindi below fits 3.5 × 1.5 cm. Sizes are settled by the OTR notice.
 5. **Pixel sizes where only cm is given** (SSC signature, UPSSSC photo and
    signature): the sources state no DPI requirement, so any pixel target is
    FormReady's own choice and should be labelled that way.
 6. **IBPS Clerk, RRB and SO, and other SSC exams (CHSL, GD, MTS):** not checked.
    Do not assume they match PO/MT and CGL.
+
+## Recheck log
+
+**2 December 2026.** Each source was opened again, along with the exam body's
+notice list.
+
+| Exam | Result |
+| --- | --- |
+| IBPS PO/MT-XVI | Notification PDF byte-for-byte the same as on 15 November. No corrigendum on ibps.in. |
+| JEE (Main) 2027 | Bulletin at the same link with the same figures. New notices (28 Oct, 30 Oct, 20 Nov FAQ, 27 Nov corrections) do not change upload rules. Session 1 applications have closed. |
+| NEET (UG) | 2026 bulletin unchanged; no 2027 bulletin yet. |
+| SSC CGL | Notice PDF byte-for-byte the same. No CGL 2027 notice; nothing on the notice board about upload rules. |
+| UPSC | Both portal instruction PDFs still load with the same figures. |
+| UPSSSC | **Changed.** The OTR notice of 14 July 2026, missed on 15 November, sets signature 30 to 50 kb (was 20 to 50) and adds the name in Hindi below the signature and a photo taken within 6 months. The preset now follows it. |

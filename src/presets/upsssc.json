@@ -2,11 +2,12 @@
   "id": "upsssc",
   "name": "UPSSSC",
   "body": "Uttar Pradesh Subordinate Services Selection Commission",
-  "exam": "UPSSSC online applications (guideline names no advertisement or year)",
+  "exam": "UPSSSC One Time Registration (OTR), required for every UPSSSC application from July 2026",
   "source": {
-    "title": "GuideLines for Scanning Photograph with Signature",
-    "url": "https://upsssc.gov.in/GuidLineUploadPhoto.htm",
-    "checkedOn": "2026-11-15"
+    "title": "Notice No. 45/17/Vigya.Anu.(11)/2026/O.T.R./2026: One Time Registration (OTR), points 8 and 9",
+    "url": "https://upsssc.gov.in/ViewPdf.aspx?YLZ1tKAtaiY6scDDR94IWt29SFu57FbUHrV3uMfCnjw=",
+    "publishedOn": "2026-07-14",
+    "checkedOn": "2026-12-02"
   },
   "liveCapture": false,
   "uploads": [
@@ -19,10 +20,12 @@
       "dimensions": { "kind": "centimetres", "width": 3.5, "height": 4.5, "approximate": false },
       "required": "always",
       "rules": [
+        "A recent colour photograph, taken within the last 6 months.",
         "Scan only the photo area, not the whole page."
       ],
       "conflicts": [
-        "Point 4 says 50KB to 100KB; the sample specification on the same page says under 50 KB. This preset uses point 4. Check what the live form accepts."
+        "The OTR notice says 50 kb to 100 kb, which matches point 4 of the older guideline page. That page's sample specification says under 50 KB. This preset uses the OTR notice.",
+        "The OTR notice gives no dimensions. The 3.5 cm by 4.5 cm size comes from the older guideline page."
       ]
     },
     {
@@ -30,22 +33,24 @@
       "label": "Signature",
       "kind": "signature",
       "format": "jpeg",
-      "size": { "minKB": 20, "maxKB": 50 },
+      "size": { "minKB": 30, "maxKB": 50 },
       "dimensions": { "kind": "centimetres", "width": 3.5, "height": 1.5, "approximate": false },
       "required": "always",
       "rules": [
-        "Sign in full; initials are not accepted.",
-        "Not in capital letters.",
-        "Must be signed by the applicant, and must match the signature at the exam."
+        "Sign in Hindi or English.",
+        "Below your signature, write your name in Hindi in your own handwriting.",
+        "An English signature in capital letters is not accepted.",
+        "Sign in full; initials are not accepted."
       ],
       "conflicts": [
-        "Point 4 says 20KB to 50KB; point 5 and the sample specification say under 20 KB. This preset uses point 4. Check what the live form accepts."
+        "The OTR notice says 30 kb to 50 kb. The older guideline page says 20KB to 50KB in point 4, and under 20 KB in point 5 and its sample. This preset uses the OTR notice.",
+        "The OTR notice gives no dimensions. The 3.5 cm by 1.5 cm size comes from the older guideline page, which did not ask for your name below the signature. Check that both fit."
       ]
     }
   ],
   "notes": [
-    "The guideline page is undated and names no advertisement, so these are the least certain figures of all the presets.",
-    "The page does not mention a live photo capture.",
-    "The sample scan on the page uses 200 dpi, True Colour."
+    "Sizes come from the OTR notice of 14 July 2026. Dimensions come from an older, undated guideline page (upsssc.gov.in/GuidLineUploadPhoto.htm), the only official source that gives them.",
+    "Neither source mentions a live photo capture.",
+    "The older page's sample scan uses 200 dpi, True Colour."
   ]
 }
